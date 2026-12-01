@@ -23,3 +23,12 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(2.6rem,7vw
 .door-dialog h2{font-size:2rem;margin:0 0 16px}.dialog-content{font-size:1.05rem;line-height:1.7;color:#425e72}.dialog-content p{margin:0 0 12px}.dialog-content ul{padding-left:24px;margin:10px 0 20px}.dialog-content li{font-weight:700;font-size:1.2rem;margin:7px 0}.dialog-content .closing{margin-top:22px}
 .site-footer{text-align:center;padding:18px;color:#6c8190;font-size:.85rem}
 @media(max-width:600px){.page-shell{padding-top:28px}.calendar-scene{padding:12px 8px;border-radius:18px}.door{border-width:1px;border-radius:5px;font-size:clamp(11px,3.2vw,18px)}.door-dialog{padding:28px 22px}}
+/* Transparent hit areas: the printed numbers are part of the illustration. */
+.house-calendar{aspect-ratio:1676/939}
+.house-image{display:block;width:100%;height:100%;object-fit:fill}
+.door{position:absolute;width:7.2%;height:11.5%;transform:translate(-50%,-50%);border:0;border-radius:4px;background:transparent!important;color:transparent!important;box-shadow:none!important;padding:0;display:block;cursor:pointer;font-size:0;text-shadow:none}
+.door:nth-child(n){background:transparent!important}
+.door:not(:disabled):hover{transform:translate(-50%,-50%);background:#ffffff18!important;box-shadow:inset 0 0 0 2px #ffffffa8!important}
+.door:disabled{opacity:1;cursor:not-allowed}
+.door:focus-visible{outline:3px solid #ffe39a;outline-offset:2px}
+@media(max-width:600px){.door{width:8%;height:12%;border-radius:3px}}
