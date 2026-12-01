@@ -4,79 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d62">
-  <meta name="description" content="Johannas mattejulkalender – 24 luckor med matematik för F–3 och mellanstadiet.">
-  <title>Johannas mattejulkalender</title>
+  <meta name="description" content="En julkalender med 18 luckor och hälsningar till personalen.">
+  <title>Personalens julkalender</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Till startsidan">Johannas <span>matteklassrum</span></a>
-    <span class="header-sparkle" aria-hidden="true">✳</span>
+    <a class="brand" href="./">Personalens <span>julkalender</span></a>
+    <span class="header-sparkle" aria-hidden="true">✳ ❄</span>
   </header>
-  <main id="app" class="page-shell">
-    <section id="home-view" class="home-view">
-      <div class="intro">
-        <p class="eyebrow">EN MATTEFYLLD DECEMBER</p>
-        <h1>Johannas<br><em>mattejulkalender</em></h1>
-        </div>
-      <div class="choice-grid">
-        <button class="choice-card low" data-calendar="lagstadiet">
-          <span class="choice-title">F–3</span>
-          <span class="choice-arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="choice-card middle" data-calendar="mellanstadiet">
-          <span class="choice-title">4–6</span>
-          <span class="choice-arrow" aria-hidden="true">→</span>
-        </button>
-      </div>
-      <p class="editor-link-wrap"><button class="editor-link" id="open-editor">✎ Redigera kalenderns innehåll</button></p>
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">EN LITEN JULHÄLSNING</p>
+      <h1>Personalens<br><em>julkalender</em></h1>
+      <p class="intro-copy">Bakom varje lucka väntar en hälsning till några av våra fantastiska kollegor. Öppna en lucka om dagen!</p>
     </section>
-
-    <section id="calendar-view" class="calendar-view" hidden>
-      <button class="back-button" id="back-home">← Till startsidan</button>
-      <div class="calendar-heading">
-        <p class="eyebrow" id="calendar-eyebrow">JOHANNAS MATTEKLASSRUM</p>
-        <h1 id="calendar-title">Mattejulkalender</h1>
-        <p id="calendar-description">Öppna dagens lucka och lös uppdraget tillsammans!</p>
-      </div>
-      <div class="calendar-scene">
-        <div class="house-calendar">
-          <img class="house-image" src="https://raw.githubusercontent.com/johsod78/johannas-mattejulkalender/main/julkalender.jpeg" alt="Julhus med snögubbe och 24 numrerade luckor" />
-          <div class="door-grid" id="door-grid" aria-label="Julkalenderns luckor"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="editor-view" class="editor-view" hidden>
-      <button class="back-button" id="editor-home">← Till startsidan</button>
-      <div class="calendar-heading">
-        <p class="eyebrow">JOHANNAS VERKTYG</p>
-        <h1>Redigera luckor</h1>
-        <p>Skriv din egen uppgift och lägg till en bild.</p>
-      </div>
-      <div class="editor-panel">
-        <p class="editor-warning"><strong>Viktigt:</strong> Det du sparar här sparas i den här webbläsaren på din dator. Det publiceras inte automatiskt för alla besökare.</p>
-        <label for="edit-calendar">Kalender</label>
-        <select id="edit-calendar"><option value="lagstadiet">F–3</option><option value="mellanstadiet">4–6</option></select>
-        <label for="edit-door">Lucka</label><select id="edit-door"></select>
-        <label for="edit-title">Rubrik</label><input id="edit-title" type="text" placeholder="Skriv en rubrik">
-        <label for="edit-text">Matteuppgift</label><textarea id="edit-text" rows="6" placeholder="Skriv uppgiften här. Gör gärna en ny rad för varje del."></textarea>
-        <label for="edit-image">Bild (valfritt)</label><input id="edit-image" type="file" accept="image/*">
-        <img id="edit-preview" class="edit-preview" alt="Förhandsvisning av uppladdad bild" hidden>
-        <div class="editor-actions"><button id="save-door" class="save-button" type="button">Spara luckan</button><button id="export-content" class="export-button" type="button">Exportera mitt innehåll</button></div>
-        <p id="editor-status" class="editor-status" aria-live="polite"></p>
-      </div>
+    <section class="calendar-panel" aria-label="Julkalender med 18 luckor">
+      <div class="calendar-top"><span>❄</span><span>GOD JUL</span><span>✧</span></div>
+      <div id="door-grid" class="door-grid"></div>
+      <p class="calendar-note" id="calendar-note">En ny lucka öppnas varje dag i december.</p>
     </section>
   </main>
-
   <dialog id="door-dialog" class="door-dialog">
     <button class="dialog-close" id="close-dialog" aria-label="Stäng">×</button>
-    <p class="eyebrow" id="dialog-date">LUCKA 1</p>
-    <h2 id="dialog-title">Dagens matteuppdrag</h2>
+    <p class="eyebrow" id="dialog-date"></p>
+    <h2 id="dialog-title">Dagens hälsning</h2>
     <div id="dialog-content" class="dialog-content"></div>
   </dialog>
-  <footer class="site-footer">Skapad av <strong>Johannas matteklassrum</strong></footer>
-  <script src="content.js"></script>
+  <footer class="site-footer">Med önskan om en riktigt fin december ❤️</footer>
   <script src="app.js"></script>
 </body>
 </html>
