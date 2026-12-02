@@ -55,6 +55,9 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "door is-open";
+    button.disabled = false;
+    button.style.pointerEvents = "auto";
+    button.style.cursor = "pointer";
     button.style.left = positions[index][0] + "%";
     button.style.top = positions[index][1] + "%";
     button.setAttribute("aria-label", "Öppna lucka " + day);
