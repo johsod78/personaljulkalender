@@ -19,40 +19,27 @@
     ["Helene", "Emma"],
     ["Therese", "Sofia"]
   ];
-
-  // Klickytorna ligger ovanpå de tryckta nummerskyltarna i julbybilden.
   const positions = [
-    [31.5,36.5], // 1
-    [11.5,82.5], // 2
-    [30.5,16.5], // 3
-    [26.0,63.0], // 4
-    [67.5,36.5], // 5
-    [81.5,16.0], // 6
-    [56.0,65.0], // 7
-    [14.5,31.0], // 8
-    [93.0,34.0], // 9
-    [10.0,64.0], // 10
-    [80.0,34.0], // 11
-    [12.5,14.0], // 12
-    [41.0,85.0], // 13
-    [84.0,14.0], // 14
-    [14.0,49.0], // 15
-    [67.5,50.0], // 16
-    [45.0,27.0], // 17
-    [41.0,64.0]  // 18
+    [31.5,47.0],[69.2,15.5],[30.5,15.0],[67.5,48.0],[42.0,85.0],[13.0,47.0],
+    [56.0,42.0],[93.0,33.0],[31.0,31.0],[56.0,63.0],[79.0,63.0],[10.5,63.0],
+    [68.0,82.0],[25.0,63.0],[80.5,32.0],[68.0,32.0],[12.5,13.0],[45.5,27.0]
   ];
-
   const grid = document.getElementById("door-grid");
   const dialog = document.getElementById("door-dialog");
-  const now = new Date();
-  const isDecember2026 = now.getFullYear() === 2026 && now.getMonth() === 11;
-  const isAfterCalendar = now.getFullYear() > 2026 || (now.getFullYear() === 2026 && now.getMonth() > 11);
-
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const dateValue = {};
+  dateParts.forEach(part => { dateValue[part.type] = part.value; });
+  const year = Number(dateValue.year);
+  const month = Number(dateValue.month);
+  const today = Number(dateValue.day);
+  const isDecember2026 = year === 2026 && month === 12;
+  const isAfterCalendar = year > 2026 || (year === 2026 && month > 12);
   function canOpen(day) {
     if (isAfterCalendar) return true;
-    return isDecember2026 && now.getDate() >= day;
+    return isDecember2026 && today >= day;
   }
-
   function showDoor(day) {
     const people = peopleByDoor[day - 1];
     document.getElementById("dialog-date").textContent = "LUCKA " + day + " • DECEMBER 2026";
@@ -63,7 +50,7 @@
     intro.textContent = "Dagens lucka är tillägnad:";
     content.append(intro);
     const list = document.createElement("ul");
-    people.forEach((person) => {
+    people.forEach(person => {
       const item = document.createElement("li");
       item.textContent = person;
       list.append(item);
@@ -75,7 +62,6 @@
     content.append(closing);
     dialog.showModal();
   }
-
   peopleByDoor.forEach((people, index) => {
     const day = index + 1;
     const button = document.createElement("button");
@@ -85,22 +71,15 @@
     button.style.top = positions[index][1] + "%";
     button.setAttribute("aria-label", canOpen(day) ? "Öppna lucka " + day : "Lucka " + day + " är låst");
     button.title = canOpen(day) ? "Öppna lucka " + day : "Lucka " + day + " öppnas " + day + " december";
-    if (!canOpen(day)) {
-      button.disabled = true;
-    } else {
-      button.addEventListener("click", () => showDoor(day));
-    }
+    if (!canOpen(day)) button.disabled = true;
+    else button.addEventListener("click", () => showDoor(day));
     grid.append(button);
   });
-
   if (isDecember2026) {
-    document.getElementById("calendar-note").textContent = "I dag är det " + now.getDate() + ". Luckorna öppnas dag för dag.";
+    document.getElementById("calendar-note").textContent = "I dag är det " + today + " december. Luckorna öppnas dag för dag.";
   } else if (isAfterCalendar) {
     document.getElementById("calendar-note").textContent = "Alla luckor är öppna – välkommen att kika in!";
   }
-
   document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 })();
