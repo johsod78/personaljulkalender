@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dra ett kort</title>
+<style>
+:root{--navy:#173b59;--blue:#dcecf5;--sky:#eff7fb;--accent:#397da5;--ink:#20394b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf4f8,#f8fbfc 55%,#dcebf3);display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:min(920px,100%);text-align:center}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:#62839a}h1{font-size:clamp(2.2rem,6vw,4rem);margin:.35rem 0;color:var(--navy);letter-spacing:-.04em}.intro{color:#60798b;margin:0 auto 28px;max-width:540px}
+.card-wrap{perspective:1200px;margin:0 auto 24px;width:min(560px,100%);height:300px}.card{height:100%;width:100%;border-radius:28px;background:linear-gradient(145deg,#fff,#e4f0f6);border:1px solid #c7dce8;box-shadow:0 22px 55px #234d6722, inset 0 1px #fff;display:flex;align-items:center;justify-content:center;padding:35px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.card.reveal{animation:flip .65s ease}@keyframes flip{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(90deg) scale(.96)}100%{transform:rotateY(0) scale(1)}}.card:before{content:"";position:absolute;inset:13px;border:1px solid #c6dce8;border-radius:19px;pointer-events:none}.card-text{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:750;line-height:1.25;color:var(--navy);max-width:100%;overflow-wrap:anywhere}.placeholder{font-size:1.25rem;font-weight:600;color:#7892a3}.spark{font-size:1.8rem;margin-bottom:12px}
+button{border:0;border-radius:999px;padding:15px 28px;font-size:1rem;font-weight:750;cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px)}button:focus-visible,textarea:focus-visible{outline:3px solid #7eb8d7;outline-offset:3px}.primary{background:var(--navy);color:white;box-shadow:0 8px 20px #173b5930}.secondary{background:#fff;color:var(--navy);border:1px solid #c8dce7}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.count{margin:18px 0 28px;color:#6b8495;font-size:.92rem}.panel{margin:28px auto 0;max-width:650px;text-align:left;background:#ffffffb8;border:1px solid #d5e5ed;border-radius:20px;padding:18px 20px}.panel summary{font-weight:750;color:var(--navy);cursor:pointer}.panel p{font-size:.9rem;color:#688092}.panel textarea{width:100%;min-height:130px;border:1px solid #c8dce7;border-radius:12px;padding:13px;font:inherit;line-height:1.5;resize:vertical;background:#fff}.panel-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}.small{font-size:.85rem;color:#71899a}.done{font-size:1rem;color:#54758a}
+@media(max-width:560px){body{padding:16px}.card-wrap{height:260px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">En liten dos överraskning</div>
+<h1>Dra ett kort</h1>
+<p class="intro">Frågor, uppdrag eller funderingar – låt slumpen bestämma vad som kommer härnäst.</p>
+<div class="card-wrap"><div class="card" id="card"><div><div class="spark">✦</div><div class="placeholder" id="cardText">Redo att dra ditt första kort?</div></div></div></div>
+<div class="actions"><button class="primary" id="draw">DRA ETT KORT</button><button class="secondary" id="restart">Börja om</button></div>
+<div class="count" id="count" aria-live="polite">Lägg in egna frågor under Redigera kortlek.</div>
+<details class="panel" id="editor">
+<summary>✎ Redigera kortleken</summary>
+<p>Skriv en fråga eller ett uppdrag per rad. Dina kort sparas automatiskt i den här webbläsaren.</p>
+<textarea id="questions" placeholder="Vad är något du är riktigt bra på?&#10;Hitta på en egen kluring!&#10;Vilken uppfinning skulle du vilja skapa?"></textarea>
+<div class="panel-actions"><span class="small" id="saved">Ändringar sparas automatiskt</span><button class="secondary" id="apply">Använd kortleken</button></div>
+</details>
+</main>
+<script>
+const area=document.getElementById('questions'), card=document.getElementById('card'), cardText=document.getElementById('cardText'), count=document.getElementById('count'), draw=document.getElementById('draw'), restart=document.getElementById('restart'), apply=document.getElementById('apply');
+let deck=[], used=0, current='';
+const starter=['Vad är något du är riktigt bra på?','Hitta på en egen kluring!','Vilken uppfinning skulle du vilja skapa?'];
+try{area.value=localStorage.getItem('draEttKortQuestions')||'';}catch(e){}
+function getQuestions(){return area.value.split(/\n/).map(x=>x.trim()).filter(Boolean)}
+function updateCount(){const left=deck.length-used;count.textContent=deck.length? (left?' '+left+' av '+deck.length+' kort kvar':'Alla kort är dragna – börja om för en ny omgång!'):'Skriv in några frågor i kortleken för att komma igång.';draw.disabled=!deck.length||left===0;draw.style.opacity=draw.disabled?'.55':'1'}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setDeck(){const q=getQuestions();if(!q.length){deck=[];used=0;cardText.textContent='Skriv in dina frågor i kortleken!';cardText.className='placeholder';updateCount();return}deck=shuffle([...q]);used=0;cardText.textContent='Din kortlek är redo!';cardText.className='placeholder';updateCount()}
+draw.addEventListener('click',()=>{if(used>=deck.length)return;current=deck[used++];card.classList.remove('reveal');void card.offsetWidth;card.classList.add('reveal');cardText.textContent=current;cardText.className='card-text';updateCount()});
+restart.addEventListener('click',()=>{setDeck();});
+apply.addEventListener('click',()=>{try{localStorage.setItem('draEttKortQuestions',area.value)}catch(e){}setDeck();document.getElementById('editor').open=false});
+area.addEventListener('input',()=>{try{localStorage.setItem('draEttKortQuestions',area.value)}catch(e){}});
+setDeck();
+</script>
+</body></html>
