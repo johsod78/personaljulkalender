@@ -18,6 +18,13 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.8rem,7vw,5rem);
 .card-wrap:after{inset:5px 6px -4px;background:linear-gradient(145deg,#f8fcfe,#d9eaf2);transform:rotate(-1.1deg)}
 .card{height:100%;width:100%;border-radius:27px;background:linear-gradient(145deg,#fff 0%,#f6fbfd 55%,#e6f1f6 100%);border:1px solid #c5dbe6;box-shadow:0 24px 60px #234d6726,inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:center;padding:44px;position:relative;z-index:1;transform-style:preserve-3d}
 .card:before{content:"";position:absolute;inset:12px;border:1px solid #d0e2eb;border-radius:18px;pointer-events:none}
+.card.back{background:radial-gradient(circle at 18% 22%,#fff8d9 0 5px,transparent 6px),radial-gradient(circle at 82% 76%,#f7d8d2 0 7px,transparent 8px),radial-gradient(circle at 78% 20%,#c6e7e5 0 5px,transparent 6px),repeating-linear-gradient(135deg,#d9edf1 0 13px,#eaf5f6 13px 26px);border:3px solid #fff;outline:2px solid #a9ccd7;outline-offset:-9px}
+.card.back:before{inset:22px;border:2px dashed #8db9c8;border-radius:18px}
+.card-back{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#174967}
+.card-back .big-question{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#fff9e8;border:3px solid #e8c879;color:#d28a43;font-family:Georgia,serif;font-size:4.5rem;font-weight:700;line-height:1;box-shadow:0 7px 0 #d9b66d}
+.card-back strong{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.04em}
+.card-back small{font-size:.82rem;font-weight:800;letter-spacing:.18em;color:#527d91;text-transform:uppercase}
+.card:not(.back){background:linear-gradient(145deg,#fff 0%,#f6fbfd 55%,#e6f1f6 100%)}
 .card:after{content:"";position:absolute;top:24px;left:50%;width:42px;height:3px;border-radius:4px;background:#c3dce8;transform:translateX(-50%)}
 .card.reveal{animation:flip .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes flip{0%{transform:rotateY(0) scale(1)}42%{transform:rotateY(88deg) scale(.97)}100%{transform:rotateY(0) scale(1)}}
@@ -51,7 +58,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #7eb8d7;outline-of
 <div class="eyebrow">En liten dos överraskning</div>
 <h1>Dra ett kort</h1>
 <p class="intro">Frågor, uppdrag eller funderingar – låt slumpen bestämma vad som kommer härnäst.</p>
-<div class="card-wrap"><div class="card" id="card"><div><div class="spark">✦</div><div class="placeholder" id="cardText">Redo att dra ditt första kort?</div></div></div></div>
+<div class="card-wrap"><div class="card back" id="card"><div class="card-back" id="cardBack"><small>En överraskning väntar</small><div class="big-question">?</div><strong>DRA ETT KORT</strong><small>Vad döljer sig här?</small></div><div><div class="spark">✦</div><div class="placeholder" id="cardText">Redo att dra ditt första kort?</div></div></div></div>
 <div class="actions"><button class="primary" id="draw">DRA ETT KORT</button><button class="secondary" id="restart">Börja om</button></div>
 <div class="count" id="count" aria-live="polite">Lägg in egna frågor under Redigera kortlek.</div>
 <details class="panel" id="editor">
@@ -69,8 +76,8 @@ try{area.value=localStorage.getItem('draEttKortQuestions')||'';}catch(e){}
 function getQuestions(){return area.value.split(/\n/).map(x=>x.trim()).filter(Boolean)}
 function updateCount(){const left=deck.length-used;count.textContent=deck.length? (left?' '+left+' av '+deck.length+' kort kvar':'Alla kort är dragna – börja om för en ny omgång!'):'Skriv in några frågor i kortleken för att komma igång.';draw.disabled=!deck.length||left===0;draw.style.opacity=draw.disabled?'.55':'1'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function setDeck(){const q=getQuestions();if(!q.length){deck=[];used=0;cardText.textContent='Skriv in dina frågor i kortleken!';cardText.className='placeholder';updateCount();return}deck=shuffle([...q]);used=0;cardText.textContent='Din kortlek är redo!';cardText.className='placeholder';updateCount()}
-draw.addEventListener('click',()=>{if(used>=deck.length)return;current=deck[used++];card.classList.remove('reveal');void card.offsetWidth;card.classList.add('reveal');cardText.textContent=current;cardText.className='card-text';updateCount()});
+function setDeck(){card.classList.add('back');document.getElementById('cardBack').style.display='flex';const q=getQuestions();if(!q.length){deck=[];used=0;cardText.textContent='Skriv in dina frågor i kortleken!';cardText.className='placeholder';updateCount();return}deck=shuffle([...q]);used=0;cardText.textContent='Din kortlek är redo!';cardText.className='placeholder';updateCount()}
+draw.addEventListener('click',()=>{if(used>=deck.length)return;current=deck[used++];card.classList.remove('back');document.getElementById('cardBack').style.display='none';card.classList.remove('reveal');void card.offsetWidth;card.classList.add('reveal');cardText.textContent=current;cardText.className='card-text';updateCount()});
 restart.addEventListener('click',()=>{setDeck();});
 apply.addEventListener('click',()=>{try{localStorage.setItem('draEttKortQuestions',area.value)}catch(e){}setDeck();document.getElementById('editor').open=false});
 area.addEventListener('input',()=>{try{localStorage.setItem('draEttKortQuestions',area.value)}catch(e){}});
