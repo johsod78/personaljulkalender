@@ -58,7 +58,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #7eb8d7;outline-of
 <div class="eyebrow">En liten dos överraskning</div>
 <h1>Dra ett kort</h1>
 <p class="intro">Frågor, uppdrag eller funderingar – låt slumpen bestämma vad som kommer härnäst.</p>
-<div class="card-wrap"><div class="card back" id="card"><div class="card-back" id="cardBack"><strong>Dra ett kort ur andelskortleken</strong></div><div><div class="spark">✦</div><div class="placeholder" id="cardText">Redo att dra ditt första kort?</div></div></div></div>
+<div class="card-wrap"><div class="card back" id="card"><div class="card-back" id="cardBack"><strong>Dra ett kort ur andelskortleken!</strong></div><div><div class="spark">✦</div><div class="placeholder" id="cardText">Redo att dra ditt första kort?</div></div></div></div>
 <div class="actions"><button class="primary" id="draw">DRA ETT KORT</button><button class="secondary" id="restart">Börja om</button></div>
 <div class="count" id="count" aria-live="polite">Lägg in egna frågor under Redigera kortlek.</div>
 <details class="panel" id="editor">
@@ -76,7 +76,7 @@ try{area.value=localStorage.getItem('draEttKortQuestions')||'';}catch(e){}
 function getQuestions(){return area.value.split(/\n/).map(x=>x.trim()).filter(Boolean)}
 function updateCount(){const left=deck.length-used;count.textContent=deck.length? (left?' '+left+' av '+deck.length+' kort kvar':'Alla kort är dragna – börja om för en ny omgång!'):'Skriv in några frågor i kortleken för att komma igång.';draw.disabled=!deck.length||left===0;draw.style.opacity=draw.disabled?'.55':'1'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function setDeck(){card.classList.add('back');document.getElementById('cardBack').style.display='flex';const q=getQuestions();if(!q.length){deck=[];used=0;cardText.textContent='Skriv in dina frågor i kortleken!';cardText.className='placeholder';updateCount();return}deck=shuffle([...q]);used=0;cardText.textContent='Din kortlek är redo!';cardText.className='placeholder';updateCount()}
+function setDeck(){card.classList.add('back');document.getElementById('cardBack').style.display='flex';const q=getQuestions();if(!q.length){deck=[];used=0;cardText.textContent='Skriv in dina frågor i kortleken!';cardText.className='placeholder';updateCount();return}deck=shuffle([...q]);used=0;cardText.textContent='';cardText.className='placeholder';updateCount()}
 draw.addEventListener('click',()=>{if(used>=deck.length)return;current=deck[used++];card.classList.remove('back');document.getElementById('cardBack').style.display='none';card.classList.remove('reveal');void card.offsetWidth;card.classList.add('reveal');cardText.textContent=current;cardText.className='card-text';updateCount()});
 restart.addEventListener('click',()=>{setDeck();});
 apply.addEventListener('click',()=>{try{localStorage.setItem('draEttKortQuestions',area.value)}catch(e){}setDeck();document.getElementById('editor').open=false});
