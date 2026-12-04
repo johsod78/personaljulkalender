@@ -1,13 +1,13 @@
 (() => {
   const peopleByDoor = [
     ["Filip K", "Hala", "Victor"],
-    ["Erica", "Anna P", "Tina"],
-    ["Anders J", "Arthur", "Sofie"],
+    ["Erica", "Anna P", "Tina", "Vaktmästaren Ulf", "Emelie"],
+    ["Anders J", "Arthur", "Sofie", "Sebastian", "Ines"],
     ["Fredrik", "Köket"],
     ["Elin T", "Adam", "Catrin"],
     ["Åsa Eng", "Josefin"],
-    ["Sebastian", "Ines"],
-    ["Vaktmästaren Ulf", "Emelie"],
+    [],
+    [],
     ["Alexander", "Helena"],
     ["Filip S", "Amra"],
     ["Johanna Säv", "Felix"],
