@@ -20,8 +20,7 @@
     ["Therese", "Sofia"]
   ];
 
-  // Positionerna följer de tryckta nummerskyltarna i kalenderbilden.
-  // Bilden innehåller dubbla skyltar för 16 och 18; båda öppnar samma lucka.
+  // Exakt en klickyta för varje lucknummer 1–18.
   const doors = [
     [1, 32.0, 35.4],
     [2, 93.3, 35.5],
@@ -39,10 +38,8 @@
     [14, 68.7, 35.0],
     [15, 45.3, 28.5],
     [16, 9.3, 64.0],
-    [16, 67.5, 62.5],
     [17, 69.6, 16.2],
-    [18, 26.2, 63.0],
-    [18, 79.3, 63.0]
+    [18, 26.2, 63.0]
   ];
 
   const grid = document.getElementById("door-grid");
