@@ -10,25 +10,16 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(2.6rem,7vw
 .intro-copy{max-width:540px;margin:18px auto 0;font-size:1.05rem;line-height:1.7;color:#526b7d}
 .calendar-scene{position:relative;max-width:900px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 20px;border-radius:28px;background:linear-gradient(160deg,#e8f1f4,#d6e4eb);border:1px solid #c6d7e0;box-shadow:inset 0 0 0 8px #ffffff50,0 18px 38px #173d5c18;overflow:hidden}
 .scene-top{display:flex;justify-content:space-around;color:#fff;font-size:1.35rem;text-shadow:0 1px 4px #8aa5b5;margin:0 0 12px}
-.house-calendar{position:relative;width:100%;aspect-ratio:16/9;line-height:0}
-.house-image{display:block;width:100%;height:100%;object-fit:contain}
-.door-grid{position:absolute;inset:0;display:block}
-.door{position:absolute;width:9.5%;height:14%;transform:translate(-50%,-50%);border:2px solid #ffffff70;border-radius:9px;background:#8b3437b8;color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:clamp(15px,2.4vw,27px);font-weight:700;text-shadow:0 2px 3px #442018;box-shadow:0 2px 7px #183b5940,inset 0 1px 0 #ffffff60;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;line-height:1;transition:transform .15s,box-shadow .15s}
-.door:nth-child(4n+2){background:#20556fc9}.door:nth-child(4n+3){background:#98743ad1}.door:nth-child(4n){background:#315b4bd1}
-.door:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.13);border-color:#fff;box-shadow:0 0 0 3px #e8c77e,0 4px 12px #183b5960}
-.door:disabled{cursor:not-allowed;opacity:.72}
+.house-calendar{position:relative;width:100%;aspect-ratio:1676/939;line-height:0}
+.house-image{display:block;width:100%;height:100%;object-fit:fill}
+.door-grid{position:absolute;inset:0;display:block;pointer-events:none}
+.door{position:absolute;width:6.4%;height:9.2%;transform:translate(-50%,-50%);border:0;border-radius:5px;background:transparent;color:transparent;box-shadow:none;padding:0;display:block;cursor:pointer;font-size:0;text-shadow:none;pointer-events:auto}
+.door:not(:disabled):hover{transform:translate(-50%,-50%);background:#ffffff25;box-shadow:inset 0 0 0 2px #ffffffc0}
+.door:focus-visible{outline:3px solid #ffe39a;outline-offset:2px}
 .calendar-note{text-align:center;color:#526b7d;font-size:.92rem;margin:16px 0 0}
-.door-dialog{width:min(92vw,500px);border:0;border-radius:22px;padding:34px;box-shadow:0 24px 80px #102d4660;color:var(--ink)}.door-dialog::backdrop{background:#102d4680;backdrop-filter:blur(4px)}
+.door-dialog{width:min(92vw,500px);border:0;border-radius:22px;padding:34px;box-shadow:0 24px 80px #102d4660;color:var(--ink)}
+.door-dialog::backdrop{background:#102d4680;backdrop-filter:blur(4px)}
 .dialog-close{position:absolute;right:15px;top:10px;border:0;background:transparent;font-size:2rem;color:#668093;cursor:pointer}
 .door-dialog h2{font-size:2rem;margin:0 0 16px}.dialog-content{font-size:1.05rem;line-height:1.7;color:#425e72}.dialog-content p{margin:0 0 12px}.dialog-content ul{padding-left:24px;margin:10px 0 20px}.dialog-content li{font-weight:700;font-size:1.2rem;margin:7px 0}.dialog-content .closing{margin-top:22px}
 .site-footer{text-align:center;padding:18px;color:#6c8190;font-size:.85rem}
-@media(max-width:600px){.page-shell{padding-top:28px}.calendar-scene{padding:12px 8px;border-radius:18px}.door{border-width:1px;border-radius:5px;font-size:clamp(11px,3.2vw,18px)}.door-dialog{padding:28px 22px}}
-/* Transparent hit areas: the printed numbers are part of the illustration. */
-.house-calendar{aspect-ratio:1676/939}
-.house-image{display:block;width:100%;height:100%;object-fit:fill}
-.door{position:absolute;width:7.2%;height:11.5%;transform:translate(-50%,-50%);border:0;border-radius:4px;background:transparent!important;color:transparent!important;box-shadow:none!important;padding:0;display:block;cursor:pointer;font-size:0;text-shadow:none}
-.door:nth-child(n){background:transparent!important}
-.door:not(:disabled):hover{transform:translate(-50%,-50%);background:#ffffff18!important;box-shadow:inset 0 0 0 2px #ffffffa8!important}
-.door:disabled{opacity:1;cursor:not-allowed}
-.door:focus-visible{outline:3px solid #ffe39a;outline-offset:2px}
-@media(max-width:600px){.door{width:8%;height:12%;border-radius:3px}}
+@media(max-width:600px){.page-shell{padding-top:28px}.calendar-scene{padding:12px 8px;border-radius:18px}.door{width:7.1%;height:10%;border-radius:3px}.door-dialog{padding:28px 22px}}
