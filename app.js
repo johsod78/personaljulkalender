@@ -4,10 +4,10 @@
     ["Erica", "Anna P", "Tina"],
     ["Anders J", "Arthur", "Sofie"],
     ["Fredrik", "Köket"],
-    ["Elin T", "Adam", "Catrin"],
-    ["Åsa Eng", "Josefin"],
-    ["Sebastian", "Ines"],
-    ["Vaktmästaren Ulf", "Emelie"],
+    ["Elin T", "Adam", "Catrin", "Therese"],
+    ["Åsa Eng", "Josefin", "Sofia"],
+    ["Ines"],
+    ["Emelie"],
     ["Alexander", "Helena"],
     ["Filip S", "Amra"],
     ["Johanna Säv", "Felix"],
@@ -17,7 +17,7 @@
     ["Åsa Eric", "Frida"],
     ["Avi", "Anna E"],
     ["Helene", "Emma"],
-    ["Therese", "Sofia"]
+    ["Sebastian", "Vaktmästaren Ulf"]
   ];
 
   // Exakt en klickyta för varje lucknummer 1–18.
