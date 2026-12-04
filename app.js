@@ -4,7 +4,7 @@
     ["Erica", "Anna P", "Tina"],
     ["Anders J", "Arthur", "Sofie"],
     ["Fredrik", "Köket"],
-    ["Elin T", "Adam"],
+    ["Elin T", "Adam", "Catrin"],
     ["Åsa Eng", "Josefin"],
     ["Sebastian", "Ines"],
     ["Vaktmästaren Ulf", "Emelie"],
@@ -60,6 +60,7 @@
     button.style.cursor = "pointer";
     button.style.left = positions[index][0] + "%";
     button.style.top = positions[index][1] + "%";
+    button.textContent = day;
     button.setAttribute("aria-label", "Öppna lucka " + day);
     button.title = "Öppna lucka " + day;
     button.addEventListener("click", () => showDoor(day));
