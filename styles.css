@@ -13,7 +13,7 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(2.6rem,7vw
 .house-calendar{position:relative;width:100%;aspect-ratio:1676/939;line-height:0}
 .house-image{display:block;width:100%;height:100%;object-fit:fill}
 .door-grid{position:absolute;inset:0;display:block;pointer-events:none}
-.door{position:absolute;width:6.4%;height:9.2%;transform:translate(-50%,-50%);border:0;border-radius:5px;background:transparent;color:transparent;box-shadow:none;padding:0;display:block;cursor:pointer;font-size:0;text-shadow:none;pointer-events:auto}
+.door{position:absolute;width:5.8%;height:8.3%;transform:translate(-50%,-50%);border:0;border-radius:5px;background:transparent;color:transparent;box-shadow:none;padding:0;display:block;cursor:pointer;font-size:0;text-shadow:none;pointer-events:auto}
 .door:not(:disabled):hover{transform:translate(-50%,-50%);background:#ffffff25;box-shadow:inset 0 0 0 2px #ffffffc0}
 .door:focus-visible{outline:3px solid #ffe39a;outline-offset:2px}
 .calendar-note{text-align:center;color:#526b7d;font-size:.92rem;margin:16px 0 0}
@@ -22,4 +22,4 @@ h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(2.6rem,7vw
 .dialog-close{position:absolute;right:15px;top:10px;border:0;background:transparent;font-size:2rem;color:#668093;cursor:pointer}
 .door-dialog h2{font-size:2rem;margin:0 0 16px}.dialog-content{font-size:1.05rem;line-height:1.7;color:#425e72}.dialog-content p{margin:0 0 12px}.dialog-content ul{padding-left:24px;margin:10px 0 20px}.dialog-content li{font-weight:700;font-size:1.2rem;margin:7px 0}.dialog-content .closing{margin-top:22px}
 .site-footer{text-align:center;padding:18px;color:#6c8190;font-size:.85rem}
-@media(max-width:600px){.page-shell{padding-top:28px}.calendar-scene{padding:12px 8px;border-radius:18px}.door{width:7.1%;height:10%;border-radius:3px}.door-dialog{padding:28px 22px}}
+@media(max-width:600px){.page-shell{padding-top:28px}.calendar-scene{padding:12px 8px;border-radius:18px}.door{width:5.8%;height:8.3%;border-radius:3px}.door-dialog{padding:28px 22px}}
