@@ -20,12 +20,31 @@
     ["Therese", "Sofia"]
   ];
 
-  // Each hit area is centered on its corresponding printed door.
-  const positions = [
-    [31.5,47.0],[69.2,15.5],[30.5,15.0],[67.5,48.0],[42.0,85.0],[13.0,47.0],
-    [56.0,42.0],[93.0,33.0],[31.0,31.0],[56.0,63.0],[79.0,63.0],[10.5,63.0],
-    [68.0,82.0],[25.0,63.0],[80.5,32.0],[68.0,32.0],[12.5,13.0],[45.5,27.0]
+  // Positionerna följer de tryckta nummerskyltarna i kalenderbilden.
+  // Bilden innehåller dubbla skyltar för 16 och 18; båda öppnar samma lucka.
+  const doors = [
+    [1, 32.0, 35.4],
+    [2, 93.3, 35.5],
+    [3, 56.5, 43.0],
+    [4, 30.3, 19.8],
+    [5, 11.5, 81.0],
+    [6, 82.1, 15.2],
+    [7, 14.3, 47.5],
+    [8, 56.6, 63.0],
+    [9, 15.0, 31.9],
+    [10, 80.4, 34.7],
+    [11, 41.3, 63.3],
+    [12, 12.3, 13.5],
+    [13, 41.3, 85.0],
+    [14, 68.7, 35.0],
+    [15, 45.3, 28.5],
+    [16, 9.3, 64.0],
+    [16, 67.5, 62.5],
+    [17, 69.6, 16.2],
+    [18, 26.2, 63.0],
+    [18, 79.3, 63.0]
   ];
+
   const grid = document.getElementById("door-grid");
   const dialog = document.getElementById("door-dialog");
 
@@ -55,13 +74,12 @@
     dialog.showModal();
   }
 
-  peopleByDoor.forEach((people, index) => {
-    const day = index + 1;
+  doors.forEach(([day, x, y]) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "door is-open";
-    button.style.left = positions[index][0] + "%";
-    button.style.top = positions[index][1] + "%";
+    button.style.left = x + "%";
+    button.style.top = y + "%";
     button.textContent = day;
     button.setAttribute("aria-label", "Öppna lucka " + day);
     button.title = "Öppna lucka " + day;
