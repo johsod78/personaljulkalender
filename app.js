@@ -45,9 +45,34 @@
   const grid = document.getElementById("door-grid");
   const dialog = document.getElementById("door-dialog");
 
+  // Hämta kalenderdatum i svensk tidszon så att luckorna öppnas vid svensk midnatt.
+  const dateParts = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Stockholm",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const dateValue = {};
+  dateParts.forEach(part => {
+    dateValue[part.type] = part.value;
+  });
+
+  const year = Number(dateValue.year);
+  const month = Number(dateValue.month);
+  const today = Number(dateValue.day);
+  const calendarYear = 2026;
+  const isDecember2026 = year === calendarYear && month === 12;
+  const isAfterCalendar = year > calendarYear || (year === calendarYear && month > 12);
+
+  function canOpen(day) {
+    if (isAfterCalendar) return true;
+    return isDecember2026 && today >= day;
+  }
+
   function showDoor(day) {
     const people = peopleByDoor[day - 1];
-    document.getElementById("dialog-date").textContent = "LUCKA " + day;
+    document.getElementById("dialog-date").textContent = "LUCKA " + day + " • DECEMBER 2026";
     document.getElementById("dialog-title").textContent = people.length === 1 ? "Dagens kollega" : "Dagens kollegor";
     const content = document.getElementById("dialog-content");
     content.replaceChildren();
@@ -72,19 +97,32 @@
   }
 
   doors.forEach(([day, x, y]) => {
+    const isAvailable = canOpen(day);
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "door is-open";
+    button.className = "door" + (isAvailable ? " is-open" : " is-locked");
     button.style.left = x + "%";
     button.style.top = y + "%";
     button.textContent = day;
-    button.setAttribute("aria-label", "Öppna lucka " + day);
-    button.title = "Öppna lucka " + day;
-    button.addEventListener("click", () => showDoor(day));
+    button.setAttribute("aria-label", isAvailable ? "Öppna lucka " + day : "Lucka " + day + " är låst");
+    button.title = isAvailable ? "Öppna lucka " + day : "Lucka " + day + " öppnas " + day + " december";
+    if (isAvailable) {
+      button.addEventListener("click", () => showDoor(day));
+    } else {
+      button.disabled = true;
+    }
     grid.append(button);
   });
 
-  document.getElementById("calendar-note").textContent = "Alla 18 luckor är öppna – välj vilken du vill!";
+  const note = document.getElementById("calendar-note");
+  if (isDecember2026) {
+    note.textContent = "I dag är det " + today + " december. Luckorna öppnas dag för dag.";
+  } else if (isAfterCalendar) {
+    note.textContent = "Alla luckor är öppna – välkommen att kika in!";
+  } else {
+    note.textContent = "En ny lucka öppnas varje dag i december.";
+  }
+
   document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
