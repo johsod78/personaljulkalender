@@ -1,23 +1,23 @@
 (() => {
   const peopleByDoor = [
     ["Filip K", "Hala", "Victor"],
-    ["Erica", "Anna P", "Tina", "Vaktmästaren Ulf", "Emelie"],
-    ["Anders J", "Arthur", "Sofie", "Sebastian", "Ines"],
-    ["Fredrik", "Köket"],
-    ["Elin T", "Adam", "Catrin"],
-    ["Åsa Eng", "Josefin"],
+    ["Emelie", "Vaktmästaren Ulf"],
+    ["Ines", "Sebastian"],
     [],
-    [],
-    ["Alexander", "Helena"],
-    ["Filip S", "Amra"],
-    ["Johanna Säv", "Felix"],
-    ["Sara", "Anders A"],
+    ["Erica", "Anna P", "Tina"],
+    ["Anders J", "Alexander"],
+    ["Sofie", "Fredrik"],
+    ["Köket", "Elin T"],
+    ["Adam", "Catrin", "Åsa Eng"],
+    ["Josefin", "Arthur"],
+    ["Helena", "Filip S"],
+    ["Amra", "Johanna Säv"],
+    ["Felix", "Sara", "Anders A"],
     ["Mahlin", "Eva"],
-    ["Elin K", "Veronica", "Therese"],
-    ["Åsa Eric", "Frida", "Sofia"],
-    ["Avi", "Anna E"],
-    ["Helene", "Emma"],
-    []
+    ["Elin K", "Veronica"],
+    ["Therese", "Åsa Eric"],
+    ["Frida", "Sofia", "Avi"],
+    ["Anna E", "Helene", "Emma"]
   ];
 
   // Exakt en klickyta för varje lucknummer 1–18.
